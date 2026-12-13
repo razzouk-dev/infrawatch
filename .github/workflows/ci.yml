@@ -1,0 +1,77 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install ruff
+      - run: ruff check .
+      - run: ruff format --check .
+
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ["3.10", "3.12", "3.13"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+      - run: pip install -e ".[dev]"
+      - run: pytest -v
+
+  linux-agent:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: shellcheck
+        run: shellcheck agents/linux/*.sh
+      - name: run agent and evaluate its report
+        run: |
+          pip install -e .
+          bash agents/linux/infrawatch-agent.sh -s "ssh cron" -o reports
+          python -m json.tool reports/*.json
+          # exit code 0/1/2 is fine - only 3 (invalid input) fails the job
+          infrawatch health reports || [ $? -lt 3 ]
+
+  windows-agent:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: PSScriptAnalyzer
+        shell: pwsh
+        run: |
+          Install-Module PSScriptAnalyzer -Force -Scope CurrentUser
+          $issues = Invoke-ScriptAnalyzer -Path agents/windows -Severity Error,Warning `
+            -ExcludeRule PSAvoidUsingWriteHost
+          $issues | Format-Table -AutoSize
+          if ($issues | Where-Object Severity -eq 'Error') { exit 1 }
+      - name: run agent (Windows PowerShell 5.1) and evaluate its report
+        shell: powershell
+        run: |
+          pip install -e .
+          .\agents\windows\Get-InfrawatchHealth.ps1 -Services "W32Time,EventLog" -SkipUpdates -OutputPath reports
+          Get-Content reports\*.json
+          infrawatch health reports
+          if ($LASTEXITCODE -ge 3) { exit 1 } else { exit 0 }

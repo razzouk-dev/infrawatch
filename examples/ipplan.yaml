@@ -1,0 +1,53 @@
+# Example IP plan of a small company with separated management, office,
+# server and video (CCTV) networks. This file is the single source of truth:
+# `infrawatch ipam validate` checks it, `infrawatch ipam audit` compares it
+# with reality.
+
+site: Example Corp - Head Office
+
+# Extra MAC vendor prefixes (OUI) used for device classification
+vendors:
+  "44:19:b6": Hikvision
+  "e0:63:da": Ubiquiti
+
+networks:
+  - name: Management
+    vlan: 10
+    cidr: 10.10.10.0/24
+    gateway: 10.10.10.1
+    expected_roles: [network-device, linux]
+    reservations:
+      - { ip: 10.10.10.1,  name: fw01,        role: gateway }
+      - { ip: 10.10.10.2,  name: core-sw01,   mac: "e0:63:da:11:22:01" }
+      - { ip: 10.10.10.3,  name: access-sw01, mac: "e0:63:da:11:22:02" }
+      - { ip: 10.10.10.10, name: mgmt01,      mac: "52:54:00:aa:00:10" }
+
+  - name: Server
+    vlan: 20
+    cidr: 10.10.20.0/24
+    gateway: 10.10.20.1
+    expected_roles: [windows, linux]
+    reservations:
+      - { ip: 10.10.20.10, name: dc01,     mac: "00:15:5d:01:00:10" }
+      - { ip: 10.10.20.11, name: file01,   mac: "00:15:5d:01:00:11" }
+      - { ip: 10.10.20.20, name: web01,    mac: "52:54:00:aa:20:20" }
+      - { ip: 10.10.20.30, name: nvr01,    mac: "52:54:00:aa:20:30" }
+
+  - name: Video
+    vlan: 30
+    cidr: 10.10.30.0/24
+    gateway: 10.10.30.1
+    expected_roles: [camera]
+    reservations:
+      - { ip: 10.10.30.11, name: cam-entrance, mac: "ac:cc:8e:00:30:11" }
+      - { ip: 10.10.30.12, name: cam-parking,  mac: "ac:cc:8e:00:30:12" }
+      - { ip: 10.10.30.13, name: cam-storage,  mac: "44:19:b6:00:30:13" }
+
+  - name: Office
+    vlan: 40
+    cidr: 10.10.40.0/23
+    gateway: 10.10.40.1
+    dhcp: 10.10.40.100-10.10.41.200
+    reservations:
+      - { ip: 10.10.40.20, name: printer-1og, mac: "00:1b:a9:40:00:20" }
+      - { ip: 10.10.40.21, name: printer-eg }

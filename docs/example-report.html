@@ -1,0 +1,94 @@
+<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>Network report - Example Corp - Head Office</title><style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1d2330;--muted:#667085;--line:#e4e7ec;
+--crit:#c4320a;--warn:#b54708;--info:#175cd3;--ok:#067647}
+*{box-sizing:border-box}body{margin:0;font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;
+background:var(--bg);color:var(--ink)}main{max-width:1200px;margin:0 auto;padding:32px 24px}
+h1{font-size:26px;margin:0 0 4px}h2{font-size:18px;margin:32px 0 12px}
+.muted{color:var(--muted)}.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
+gap:12px;margin-top:20px}.tile{background:var(--card);border:1px solid var(--line);border-radius:10px;
+padding:14px 16px}.tile b{display:block;font-size:26px;font-variant-numeric:tabular-nums}
+.tile.crit b{color:var(--crit)}.tile.warn b{color:var(--warn)}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);
+border-radius:10px;overflow:hidden}th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--line);
+vertical-align:top}th{background:#f9fafb;font-weight:600;font-size:12px;text-transform:uppercase;
+letter-spacing:.03em;color:var(--muted)}tr:last-child td{border-bottom:0}
+td.num{text-align:right;font-variant-numeric:tabular-nums}code{font-size:12px}
+.sev{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:600}
+.sev.critical{background:#fef3f2;color:var(--crit)}.sev.warning{background:#fffaeb;color:var(--warn)}
+.sev.info{background:#eff8ff;color:var(--info)}
+.bar{height:6px;background:var(--line);border-radius:3px;min-width:80px}
+.bar i{display:block;height:100%;border-radius:3px;background:var(--ok)}
+.bar i.hi{background:var(--warn)}.bar i.full{background:var(--crit)}
+footer{margin-top:40px;color:var(--muted);font-size:12px}
+</style></head><body><main>
+<h1>Network report - Example Corp - Head Office</h1><div class='muted'>Generated 2026-12-13 20:25 UTC</div>
+<div class='tiles'>
+<div class='tile'><span class='muted'>Hosts</span><b>15</b></div>
+<div class='tile crit'><span class='muted'>Critical</span><b>7</b></div>
+<div class='tile warn'><span class='muted'>Warnings</span><b>10</b></div>
+<div class='tile'><span class='muted'>Cameras</span><b>4</b></div>
+</div>
+<h2>IP plan utilization</h2><table><tr>
+<th>Network</th>
+<th>CIDR</th>
+<th>Usable</th>
+<th>Reserved</th>
+<th>DHCP pool</th>
+<th>Discovered</th>
+<th>Planned %</th>
+</tr>
+<tr><td>Management</td><td><code>10.10.10.0/24</code></td><td class='num'>254</td><td class='num'>4</td><td class='num'>0</td><td class='num'>3</td><td><div class='bar'><i class='' style='width:1.6%'></i></div>1.6%</td></tr>
+<tr><td>Server</td><td><code>10.10.20.0/24</code></td><td class='num'>254</td><td class='num'>4</td><td class='num'>0</td><td class='num'>5</td><td><div class='bar'><i class='' style='width:1.6%'></i></div>1.6%</td></tr>
+<tr><td>Video</td><td><code>10.10.30.0/24</code></td><td class='num'>254</td><td class='num'>3</td><td class='num'>0</td><td class='num'>3</td><td><div class='bar'><i class='' style='width:1.2%'></i></div>1.2%</td></tr>
+<tr><td>Office</td><td><code>10.10.40.0/23</code></td><td class='num'>510</td><td class='num'>2</td><td class='num'>357</td><td class='num'>4</td><td><div class='bar'><i class='' style='width:70.4%'></i></div>70.4%</td></tr>
+</table>
+<h2>Findings</h2>
+<table><tr><th>Severity</th><th>Source</th><th>Target</th><th>Message</th></tr>
+<tr><td><span class='sev critical'>critical</span></td><td>camera</td><td>10.10.30.12:554</td><td>RTSP stream accessible without login</td></tr>
+<tr><td><span class='sev critical'>critical</span></td><td>health</td><td>FILE01</td><td>disk D: 93% full</td></tr>
+<tr><td><span class='sev critical'>critical</span></td><td>health</td><td>FILE01</td><td>service VeeamAgent is stopped</td></tr>
+<tr><td><span class='sev critical'>critical</span></td><td>health</td><td>mgmt01.muster.local</td><td>report is 76h old - agent not running?</td></tr>
+<tr><td><span class='sev critical'>critical</span></td><td>health</td><td>web01.muster.local</td><td>342 failed logins in 24h - brute force?</td></tr>
+<tr><td><span class='sev critical'>critical</span></td><td>ipam</td><td>10.10.20.77</td><td>camera outside video VLAN (found in Server)</td></tr>
+<tr><td><span class='sev critical'>critical</span></td><td>ipam</td><td>10.10.30.13 (cam-storage)</td><td>MAC 44:19:b6:00:30:99 does not match documented 44:19:b6:00:30:13 (cam-storage) - device swapped or IP conflict</td></tr>
+<tr><td><span class='sev warning'>warning</span></td><td>camera</td><td>10.10.20.77:554</td><td>RTSP offers only Basic auth (password sent base64-encoded, effectively cleartext)</td></tr>
+<tr><td><span class='sev warning'>warning</span></td><td>health</td><td>FILE01</td><td>4 pending updates</td></tr>
+<tr><td><span class='sev warning'>warning</span></td><td>health</td><td>FILE01</td><td>reboot required</td></tr>
+<tr><td><span class='sev warning'>warning</span></td><td>health</td><td>web01.muster.local</td><td>disk / 84% full</td></tr>
+<tr><td><span class='sev warning'>warning</span></td><td>health</td><td>web01.muster.local</td><td>12 pending updates</td></tr>
+<tr><td><span class='sev warning'>warning</span></td><td>health</td><td>web01.muster.local</td><td>reboot required</td></tr>
+<tr><td><span class='sev warning'>warning</span></td><td>ipam</td><td>10.10.10.3 (access-sw01)</td><td>documented device not reachable</td></tr>
+<tr><td><span class='sev warning'>warning</span></td><td>ipam</td><td>10.10.20.77</td><td>undocumented static address in Server (role: camera)</td></tr>
+<tr><td><span class='sev warning'>warning</span></td><td>ipam</td><td>10.10.40.21 (printer-eg)</td><td>documented device not reachable</td></tr>
+<tr><td><span class='sev warning'>warning</span></td><td>ipam</td><td>10.10.40.55 (DESKTOP-K7Q2M)</td><td>undocumented static address in Office (role: windows)</td></tr>
+<tr><td><span class='sev info'>info</span></td><td>health</td><td>FILE01</td><td>uptime 74 days - kernel/OS patches applied?</td></tr>
+</table>
+<h2>Hosts</h2><table><tr>
+<th>IP</th>
+<th>Name</th>
+<th>MAC</th>
+<th>Vendor</th>
+<th>Role</th>
+<th>Open ports</th>
+<th>Network</th>
+</tr>
+<tr><td><code>10.10.10.1</code></td><td>fw01.muster.local</td><td></td><td></td><td title='DNS + SSH (router/firewall)'>network-device</td><td>22, 53, 443</td><td>Management</td></tr>
+<tr><td><code>10.10.10.2</code></td><td>core-sw01</td><td>e0:63:da:11:22:01</td><td>Ubiquiti</td><td title='Telnet open'>network-device</td><td>22, 23, 443</td><td>Management</td></tr>
+<tr><td><code>10.10.10.10</code></td><td>mgmt01.muster.local</td><td>52:54:00:aa:00:10</td><td>QEMU/KVM</td><td title='Linux SSH banner (SSH-2.0-OpenSSH_9.6p1 Ubuntu-3ubuntu13)'>linux</td><td>22, 443</td><td>Management</td></tr>
+<tr><td><code>10.10.20.10</code></td><td>dc01.muster.local</td><td>00:15:5d:01:00:10</td><td>Microsoft Hyper-V</td><td title='MS RPC + SMB open; RDP open; WinRM open'>windows</td><td>53, 135, 139, 445, 3389, 5985</td><td>Server</td></tr>
+<tr><td><code>10.10.20.11</code></td><td>file01.muster.local</td><td>00:15:5d:01:00:11</td><td>Microsoft Hyper-V</td><td title='MS RPC + SMB open; WinRM open'>windows</td><td>135, 139, 445, 5985</td><td>Server</td></tr>
+<tr><td><code>10.10.20.20</code></td><td>web01.muster.local</td><td>52:54:00:aa:20:20</td><td>QEMU/KVM</td><td title='Linux SSH banner (SSH-2.0-OpenSSH_9.2p1 Debian-2+deb12u3)'>linux</td><td>22, 80, 443</td><td>Server</td></tr>
+<tr><td><code>10.10.20.30</code></td><td>nvr01.muster.local</td><td>52:54:00:aa:20:30</td><td>QEMU/KVM</td><td title='OpenSSH banner'>linux</td><td>22, 443</td><td>Server</td></tr>
+<tr><td><code>10.10.20.77</code></td><td></td><td>44:19:b6:7f:00:77</td><td>Hikvision</td><td title='RTSP port open; answers RTSP OPTIONS; camera vendor (Hikvision)'>camera</td><td>80, 554, 8000</td><td>Server</td></tr>
+<tr><td><code>10.10.30.11</code></td><td>cam-entrance</td><td>ac:cc:8e:00:30:11</td><td>Axis Communications</td><td title='RTSP port open; answers RTSP OPTIONS; camera vendor (Axis)'>camera</td><td>80, 443, 554</td><td>Video</td></tr>
+<tr><td><code>10.10.30.12</code></td><td>cam-parking</td><td>ac:cc:8e:00:30:12</td><td>Axis Communications</td><td title='RTSP port open; answers RTSP OPTIONS; camera vendor (Axis)'>camera</td><td>80, 554</td><td>Video</td></tr>
+<tr><td><code>10.10.30.13</code></td><td>cam-storage</td><td>44:19:b6:00:30:99</td><td>Hikvision</td><td title='RTSP port open; answers RTSP OPTIONS; camera vendor (Hikvision)'>camera</td><td>80, 554, 8000</td><td>Video</td></tr>
+<tr><td><code>10.10.40.20</code></td><td>printer-1og</td><td>00:1b:a9:40:00:20</td><td></td><td title='JetDirect port open; IPP open'>printer</td><td>80, 631, 9100</td><td>Office</td></tr>
+<tr><td><code>10.10.40.55</code></td><td>DESKTOP-K7Q2M</td><td>3c:52:82:40:00:55</td><td></td><td title='MS RPC + SMB open'>windows</td><td>135, 445</td><td>Office</td></tr>
+<tr><td><code>10.10.40.101</code></td><td>NB-MAYER</td><td>3c:52:82:40:01:01</td><td></td><td title='MS RPC + SMB open'>windows</td><td>135, 445</td><td>Office</td></tr>
+<tr><td><code>10.10.40.102</code></td><td>NB-HUBER</td><td>3c:52:82:40:01:02</td><td></td><td title='MS RPC + SMB open'>windows</td><td>135, 445</td><td>Office</td></tr>
+</table>
+<footer>infrawatch - hover a role to see why it was assigned.</footer>
+</main></body></html>

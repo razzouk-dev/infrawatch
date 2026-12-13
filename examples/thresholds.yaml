@@ -1,0 +1,14 @@
+# Override any default threshold of `infrawatch health`:
+#   infrawatch health reports/ --thresholds examples/thresholds.yaml
+disk_warning: 80
+disk_critical: 90
+memory_warning: 90
+memory_critical: 97
+cpu_warning: 90
+updates_warning: 1
+updates_critical: 30
+failed_logins_warning: 20
+failed_logins_critical: 200
+errors_warning: 50
+uptime_warning_days: 60
+stale_hours: 26

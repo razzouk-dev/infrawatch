@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "infrawatch"
+version = "0.1.0"
+description = "Network inventory, IP address management audit, IP camera checks and Linux/Windows health monitoring for small and mid-sized company networks."
+readme = "README.md"
+urls = { Homepage = "https://github.com/razzouk-dev/infrawatch", Issues = "https://github.com/razzouk-dev/infrawatch/issues" }
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Noreddine Razzouk" }]
+keywords = ["network", "ipam", "monitoring", "rtsp", "onvif", "sysadmin", "inventory"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Operating System :: POSIX :: Linux",
+  "Operating System :: Microsoft :: Windows",
+  "Topic :: System :: Networking :: Monitoring",
+  "Topic :: System :: Systems Administration",
+]
+dependencies = ["PyYAML>=6.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "pytest-asyncio>=0.23", "ruff>=0.4"]
+
+[project.scripts]
+infrawatch = "infrawatch.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM"]

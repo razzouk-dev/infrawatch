@@ -1,0 +1,20 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# generated demo data (recreate with: python examples/generate_demo.py)
+examples/demo/
+
+# real scan results and reports may contain internal network details - never commit them
+*.scan.json
+reports/
+data/

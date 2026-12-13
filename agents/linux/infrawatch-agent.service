@@ -1,0 +1,22 @@
+[Unit]
+Description=infrawatch health agent
+Documentation=https://github.com/razzouk-dev/infrawatch
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+# Adjust services and output directory (e.g. an NFS/SMB mount of the collector)
+Environment=INFRAWATCH_SERVICES="sshd cron"
+ExecStart=/usr/local/bin/infrawatch-agent.sh -o /var/lib/infrawatch/reports
+
+# Hardening: the agent only needs to read system state and write its report.
+# It runs as root only so it may read the journal and apt state.
+ProtectSystem=strict
+ReadWritePaths=/var/lib/infrawatch
+ProtectHome=true
+PrivateTmp=true
+NoNewPrivileges=true
+ProtectKernelTunables=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
