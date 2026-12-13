@@ -366,7 +366,7 @@ Contributions and suggestions are welcome. Please open an issue first to discuss
 ## Author
 
 **Noreddine Razzouk**
-Mathematician with a focus on IT infrastructure, networking and Linux/Windows system administration.
+
 
 [![GitHub](https://img.shields.io/badge/GitHub-razzouk--dev-181717?logo=github)](https://github.com/razzouk-dev)
 
